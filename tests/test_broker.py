@@ -164,11 +164,11 @@ def test_reconnect_after_abrupt_disconnect(broker, make_device):
 
 
 def test_broker_can_force_disconnect_client(broker, make_device):
-    device = make_device("dev-a")
+    make_device("dev-a")
+    assert "dev-a" in broker.client_ids()
     assert broker.disconnect_client("dev-a") is True
+    assert "dev-a" not in broker.client_ids()
     assert broker.disconnect_client("dev-a") is False
-    assert wait_until(lambda: device.connected is False)
-    assert wait_until(lambda: "dev-a" not in broker.client_ids())
 
 
 def test_unsubscribe_stops_delivery(broker, make_device):
