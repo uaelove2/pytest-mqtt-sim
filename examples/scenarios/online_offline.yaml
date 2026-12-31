@@ -1,0 +1,23 @@
+device:
+  client_id: feeder-002
+steps:
+  - connect
+  - subscribe: devices/{client_id}/command
+  - publish:
+      topic: devices/{client_id}/status
+      payload: {state: online, battery: 87}
+      qos: 1
+  - duplicate:
+      topic: devices/{client_id}/status
+      payload: {state: online, battery: 87}
+      times: 2
+  - heartbeat:
+      interval: 0.05
+      count: 2
+  - disconnect: abrupt
+  - delay: 0.05
+  - reconnect
+  - publish:
+      topic: devices/{client_id}/status
+      payload: {state: reconnected, battery: 86}
+      qos: 1
